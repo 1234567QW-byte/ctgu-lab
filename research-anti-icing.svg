@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061428"/>
+      <stop offset="100%" stop-color="#0c284a"/>
+    </linearGradient>
+    <radialGradient id="dropA" cx="0.38" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bgA)"/>
+  <!-- Micro/Nano Pillar Array -->
+  <g fill="#1e3a5f" stroke="#38bdf8" stroke-opacity="0.35">
+    <rect x="80" y="340" width="26" height="70" rx="4"/>
+    <rect x="130" y="340" width="26" height="70" rx="4"/>
+    <rect x="180" y="340" width="26" height="70" rx="4"/>
+    <rect x="230" y="340" width="26" height="70" rx="4"/>
+    <rect x="280" y="340" width="26" height="70" rx="4"/>
+    <rect x="330" y="340" width="26" height="70" rx="4"/>
+    <rect x="380" y="340" width="26" height="70" rx="4"/>
+    <rect x="430" y="340" width="26" height="70" rx="4"/>
+    <rect x="480" y="340" width="26" height="70" rx="4"/>
+    <rect x="530" y="340" width="26" height="70" rx="4"/>
+    <rect x="580" y="340" width="26" height="70" rx="4"/>
+    <rect x="630" y="340" width="26" height="70" rx="4"/>
+    <rect x="680" y="340" width="26" height="70" rx="4"/>
+  </g>
+  <rect x="50" y="395" width="700" height="55" fill="#091a32"/>
+
+  <!-- Cassie-Baxter Air Pockets Glow -->
+  <ellipse cx="400" cy="340" rx="135" ry="12" fill="#38bdf8" fill-opacity="0.22"/>
+
+  <!-- Superhydrophobic Spherical Droplet (Contact Angle ~162 deg) -->
+  <path d="M350 338 C280 305, 275 185, 345 140 C385 114, 415 114, 455 140 C525 185, 520 305, 450 338 Z"
+        fill="url(#dropA)" stroke="#bae6fd" stroke-width="2"/>
+  <ellipse cx="362" cy="182" rx="28" ry="14" transform="rotate(-28 362 182)" fill="#ffffff" fill-opacity="0.55"/>
+
+  <!-- Contact Angle Arc Indicator -->
+  <path d="M270 338 H400" stroke="#7dd3fc" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <path d="M320 338 A34 34 0 0 1 334 308" stroke="#fbbf24" stroke-width="2.2" fill="none"/>
+  <text x="235" y="322" fill="#fbbf24" font-family="monospace" font-size="18" font-weight="700">162°</text>
+
+  <!-- Repelled Ice Crystals -->
+  <g stroke="#bae6fd" stroke-width="1.8" stroke-opacity="0.65">
+    <polygon points="145,140 165,128 185,140 185,163 165,175 145,163" fill="#38bdf8" fill-opacity="0.1"/>
+    <polygon points="610,120 632,107 654,120 654,145 632,158 610,145" fill="#38bdf8" fill-opacity="0.1"/>
+    <polygon points="645,235 662,225 679,235 679,255 662,265 645,255" fill="#38bdf8" fill-opacity="0.08"/>
+  </g>
+</svg>
