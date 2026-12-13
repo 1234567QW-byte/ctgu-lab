@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三峡大学摩擦学与表面工程实验室 | 赵美云教授课题组</title>
+  <meta name="description" content="三峡大学机械与智能制造学院摩擦学与表面工程实验室（赵美云教授课题组），聚焦超疏水防结冰、功能表面设计与故障诊断研究。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Freeze & Melt Page Transition Overlay -->
+  <div class="frost-veil" id="frostVeil" aria-hidden="true"></div>
+  <canvas class="transition-canvas" id="transitionCanvas" aria-hidden="true"></canvas>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.2" />
+            <path d="M20 9C20 9 13 17.2 13 22C13 25.866 16.134 29 20 29C23.866 29 27 25.866 27 22C27 17.2 20 9 20 9Z" fill="url(#logoGrad)" fill-opacity="0.18" stroke="url(#logoGrad)" stroke-width="1.8" />
+            <path d="M9 22H13.5L16 17.5L19.5 26.5L22.5 19.5L25 22H31" stroke="#00A8E8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="logoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0B3B8C" />
+                <stop offset="1" stop-color="#00A8E8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brandName">表界面防冰与智能诊断实验室</span>
+          <span class="brand-sub" id="brandSub">Lab of Anti-Icing Surfaces &amp; Intelligent Diagnostics</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-divider" aria-hidden="true"></span>
+        <button class="icon-btn lang-btn" id="langToggle" title="Switch Language (中/EN)" aria-label="切换语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M2.5 12h19" />
+            <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z" />
+          </svg>
+          <span class="lang-label" id="langLabel">EN</span>
+        </button>
+        <button class="icon-btn" id="searchBtn" title="全站搜索 (Ctrl+K)" aria-label="全站搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner" id="mobileNavLinks"></div>
+  </div>
+
+  <!-- Hero / Page Banner -->
+  <section class="banner-region" id="bannerRegion"></section>
+
+  <!-- Sub-navigation Tabs (e.g., Members sub-tabs, Research sub-tabs) -->
+  <div class="subnav-bar" id="subnavBar" hidden>
+    <div class="container">
+      <div class="subnav-tabs" id="subnavTabs"></div>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Content -->
+  <main class="main-content" id="mainContent"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-title" id="footerTitle">表界面防冰与智能诊断实验室 (AISID Lab)</div>
+        <p class="footer-desc" id="footerDesc">聚焦仿生超疏水防冰表面设计、极端环境界面力学与机械装备智能故障诊断。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#research" data-nav="research" class="footer-link" id="fLinkResearch">研究方向</a>
+        <a href="#publications" data-nav="publications" class="footer-link" id="fLinkPubs">科研成果</a>
+        <a href="#members" data-nav="members" class="footer-link" id="fLinkMembers">课题组成员</a>
+        <a href="#recruitment" data-nav="recruitment" class="footer-link" id="fLinkJoin">招生招聘</a>
+        <a href="#contact" data-nav="contact" class="footer-link" id="fLinkContact">联系我们</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AISID Lab. All Rights Reserved.</span>
+        <span class="footer-sep">·</span>
+        <span id="footerAddr">中国 · 机械工程与表面科学中心</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="搜索论文、成员、研究方向或新闻..." autocomplete="off" />
+        <kbd class="kbd-esc" id="closeSearchBtn">ESC</kbd>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Add Item Modal (Publications / News / Members) -->
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="form-dialog" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="form-dialog-header">
+        <h3 id="addModalTitle">添加内容</h3>
+        <button class="kbd-esc" id="closeAddBtn" type="button">ESC</button>
+      </div>
+      <form class="form-grid" id="addItemForm"></form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Memories -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true">
+      <button class="lightbox-close" id="closeLightboxBtn" type="button" aria-label="关闭">×</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
